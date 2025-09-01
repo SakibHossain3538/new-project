@@ -1,16 +1,42 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import { useState,useEffect } from 'react';
+import {useDispatch} from 'react-redux'
+import { login,logout } from './store/authSlice';
+import Header from './components/header/Header';
+import { Outlet } from 'react-router';
+import Footer from './components/footer/Footer';
+import Auth_service from './appwrite/Auth_service';
 
 function App() {
-  const [count, setCount] = useState(0)
+ const [loading, setloading] = useState(false);
+ const dispatch = useDispatch();
 
-  return (
-    <>
-      <h1>sakib khan</h1>
-    </>
-  )
+ useEffect(() => {
+   AuthService.getCurrentUser()
+   .then((userData)=>{
+    if(userData){
+      dispatch(login({userData}))
+    }
+    else{
+      dispatch(logout())
+    }
+   }).finally(()=>{
+    setloading(false);
+   })
+ }, [])
+ 
+
+  return !loading ? (
+    <div className='min-h-screen flex flex-wrap content-between bg-gray-400'>
+      <div className='w-full block'>
+        <Header />
+        <main>
+        TODO:  <Outlet />
+        </main>
+        <Footer />
+      </div>
+    </div>
+  ) : null
 }
 
 export default App
