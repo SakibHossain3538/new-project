@@ -5,14 +5,14 @@ import { login,logout } from './store/authSlice';
 import Header from './components/header/Header';
 import { Outlet } from 'react-router';
 import Footer from './components/footer/Footer';
-import Auth_service from './appwrite/Auth_service';
+import authService from './appwrite/Auth_service';
 
 function App() {
- const [loading, setloading] = useState(false);
+ const [loading, setloading] = useState(true);
  const dispatch = useDispatch();
 
  useEffect(() => {
-   AuthService.getCurrentUser()
+   authService.getCurrentUser()
    .then((userData)=>{
     if(userData){
       dispatch(login({userData}))
